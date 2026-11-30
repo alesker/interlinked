@@ -4,11 +4,19 @@
 
 ## Within cells interlinked
 
-This setup targets [OpenCode](https://github.com/anomalyco/opencode) and is managed with [GNU Stow](https://www.gnu.org/software/stow/).
+This provides shared AI-agent capabilities and harness configuration.
 
+[GNU Stow](https://www.gnu.org/software/stow/) installs the configuration modules:
+
+- `agents/` supplies shared, harness-independent capabilities under `~/.agents/`
+- `opencode/` supplies [OpenCode](https://github.com/anomalyco/opencode) configuration under `~/.config/opencode/`.
+
+```sh
+md ~/.agents/skills ~/.config
+stow agents opencode
 ```
-stow .
-```
+
+> [!INFO] We keep `~/.agents/skills` as a real directory, with each managed skill directory symlinked inside it, so that third-party skills can be installed alongside.
 
 
 ## Within cells interlinked
@@ -87,7 +95,7 @@ gh skill bundle --file skills.json --dir "$HOME/.agents/skills"
 
 > [!WARNING] **Deprecated:** `interlink-claude` is not maintained for the native OpenCode V2 configuration right now.
 
-OpenCode is the source of truth, but it's possible to derive a user-level [Claude Code](https://code.claude.com/docs/en/overview) setup from it.
+The translator derives a user-level [Claude Code](https://code.claude.com/docs/en/overview) setup from OpenCode agent definitions and shared content in `agents/.agents/`.
 
 ```sh
 ./interlink-claude

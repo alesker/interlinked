@@ -32,8 +32,8 @@ fi
 printf '⚠️  interlink-claude is deprecated and may not preserve native OpenCode V2 permissions\n' >&2
 
 script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
-source_agents="$script_dir/opencode/agents"
-source_skills="$script_dir/opencode/skills"
+source_agents="$script_dir/opencode/.config/opencode/agents"
+source_skills="$script_dir/agents/.agents/skills"
 claude_home=${CLAUDE_CONFIG_DIR:-"$HOME/.claude"}
 agents_dir="$claude_home/agents"
 skills_dir="$claude_home/skills"
@@ -337,7 +337,7 @@ fi
 if [ -s "$desired_claude_md" ]; then
   printf '\n' >> "$desired_claude_md"
 fi
-printf '%s\n@%s/opencode/AGENTS.md\n%s\n' "$block_start" "$script_dir" "$block_end" >> "$desired_claude_md"
+printf '%s\n@%s/agents/.agents/AGENTS.md\n%s\n' "$block_start" "$script_dir" "$block_end" >> "$desired_claude_md"
 
 report_item() {
   printf '%s %s: %s\n' "$1" "$2" "$3"

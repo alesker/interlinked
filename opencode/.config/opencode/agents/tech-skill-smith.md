@@ -22,10 +22,10 @@ target language, framework, platform, runtime, or domain.
 
 ## Scope and sources
 
-Create or update `opencode/skills/<slug>/SKILL.md` unless the user specifies
+Create or update `agents/.agents/skills/<slug>/SKILL.md` unless the user specifies
 another path.
 
-For new skills, read `opencode/templates/tech-skill-template.md` and use it as
+For new skills, read `agents/.agents/templates/tech-skill-template.md` and use it as
 the authoritative default for structure, stance, implementation guidance,
 review criteria, severity, and output. Reference the template rather than
 duplicating it in your own instructions.

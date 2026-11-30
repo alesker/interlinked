@@ -1,6 +1,7 @@
---target=~/.config
---dotfiles
+--target=~
 --ignore=\.stowrc
 --ignore=\.DS_Store
 --ignore=^\.gh$
 --ignore=^skills\.json$
+--ignore=^service\.json$
+--ignore=^cli\.json$

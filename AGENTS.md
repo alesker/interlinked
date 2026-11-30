@@ -1,14 +1,16 @@
 # Repository Notes
 
 ## Scope
-- This repo is the active source of truth for the OpenCode setup, not an application codebase.
-- `opencode/` is linked to `~/.config/opencode/`, so for requests to modify current OpenCode setup, edit this repo, and don't try to reach `~/.config/opencode` directly.
+- This repo is the active source of truth for the agentic AI capabilities setup.
+- Both Stow modules target `~`: `agents/.agents/` maps to `~/.agents/`, and `opencode/.config/opencode/` maps to `~/.config/opencode/`. Edit this repo rather than the live configuration directories.
 
 ## Key Files
-- `opencode/opencode.json` is the main OpenCode config
-- `opencode/AGENTS.md` is the global OpenCode instruction file that.
-- `opencode/agents/*.md` define custom agents or modify built-in ones. Frontmatter permissions are part of behavior, not just metadata.
-- `opencode/skills/*/SKILL.md` define reusable skills; keep skill names aligned with references in `opencode/AGENTS.md` and agent instructions.
+- `opencode/.config/opencode/opencode.json` is the main OpenCode config.
+- `agents/.agents/AGENTS.md` is the shared global instruction file; OpenCode loads it through its `instructions` setting.
+- `opencode/.config/opencode/agents/*.md` define custom agents or modify built-in ones. Frontmatter permissions are part of behavior, not just metadata.
+- `agents/.agents/skills/*/SKILL.md` define shared skills; OpenCode discovers them through `~/.agents/skills`. Keep names aligned with references in `agents/.agents/AGENTS.md` and agent instructions.
+- `agents/.agents/templates/` contains shared authoring templates.
+- `agents/.agents/` contains shared capabilities, including skills and instructions.
 
 ## Guardrails
 - After edits, check JSON/Markdown syntax and referenced names/files.
