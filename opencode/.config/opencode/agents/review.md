@@ -1,7 +1,7 @@
 ---
 description: Formal PR-style review of completed code changes
 mode: all
-model: openai/gpt-6-astra#high
+model: openai/gpt-6.2-astra-fast#max
 permissions:
   - action: edit
     resource: "*"

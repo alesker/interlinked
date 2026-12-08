@@ -50,7 +50,7 @@
     "scrollbar": false,
     "thinking": "show",
     "markdown": "rendered",
-    "permissions": "prompt"
+    "permissions": "autoaccept"
   },
   "attention": {
     "notifications": true,

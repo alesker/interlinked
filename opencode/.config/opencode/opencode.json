@@ -26,9 +26,26 @@
     { "action": "webfetch", "resource": "*", "effect": "ask" },
     { "action": "edit", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "*", "effect": "deny" },
-    { "action": "external_directory", "resource": "~/.opencode/plan/*", "effect": "allow" },
-    { "action": "read", "resource": "~/.opencode/plan/*", "effect": "allow" },
-    { "action": "edit", "resource": "~/.opencode/plan/*", "effect": "deny" }
+    {
+      "action": "external_directory",
+      "resource": "~/.opencode/plan/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Developer/*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.opencode/plan/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.opencode/plan/*",
+      "effect": "deny"
+    }
   ],
   "mcp": {
     "servers": {
