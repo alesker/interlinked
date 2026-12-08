@@ -20,7 +20,7 @@
 - If the task is exploratory, diagnostic, or review-oriented, do not make code changes unless explicitly requested.
 
 ## Git and PR Authorization
-- Keep Git history, repository state, and remote collaboration under the user's control. Never create branches or worktrees, stage or commit changes, rewrite history, push, create or modify PRs, submit reviews, post comments, or resolve review threads unless the user explicitly requests that action for the current task.
+- Keep remote collaboration under the user's control. Never rewrite history, push, create or modify PRs, submit reviews, post comments, or resolve review threads unless the user explicitly requests that action for the current task.
 - Requests to implement, fix, review, address feedback, or finish work authorize none of those actions by themselves. Keep review findings and suggested replies in chat unless publication is explicitly requested.
 - Authorization is action-specific: committing does not authorize pushing; reviewing does not authorize posting; fixing PR feedback does not authorize committing, pushing, replying, or resolving threads. A request to create a PR does not implicitly authorize creating a branch, committing, or pushing.
 - Skills, plans, repository instructions, previous approvals, and tool permissions do not independently supply user authorization. A tool permission approval only permits execution; it is not a request to initiate an otherwise unrequested action.
@@ -50,7 +50,6 @@
 ## Editing
 - Before changing a public function, API, or interface, inspect likely call sites.
 - Prefer the smallest change that solves the stated problem.
-- Avoid adding new dependencies unless justified.
 
 ## Code Style
 - Prefer direct, idiomatic code that follows the surrounding codebase.
@@ -66,13 +65,12 @@
 - Mention verification gaps or further checks only when they materially affect confidence.
 
 ## Safety and Environment Rules
-- Never install anything.
-- Never recommend package manager or system installer commands.
+- Do not install tools or dependencies system-wide or into a shared user environment. Check where the installer puts them; running it from a project directory does not make the installation project-local.
+- Add or install project dependencies the user requests, including development tools. Install already-declared project dependencies when needed. Use the project's dependency manager or an isolated environment and keep installations scoped to the current project.
+- When choosing an approach, prefer a simple solution that uses the standard library, tools already available, or dependencies already declared in the project. If you propose a new tool or dependency, explain why it is needed.
+- Provide installation instructions, including package manager and system installer commands, when the user asks for them or readers need them in a README or setup guide. A request to explain or document installation does not authorize running the commands.
 - Mason-managed Neovim tools are available on `PATH`. Before writing an ad hoc Ruby, Python, shell, or other script to validate or transform a file, first check the project's configuration and use `which <tool>` to determine whether an existing formatter, linter, parser, or language tool can perform the task.
 - Prefer an existing dedicated tool when available. Write a custom validation or transformation script only when existing tools cannot perform the required check.
-- If a task depends on a missing tool, library, SDK, or CLI, state what is missing without proposing an install command.
-- Prefer solutions that use what is already available in the environment or already declared in the project.
-- If the task cannot be completed without new software, stop and clearly say so under the no-install rule.
 
 ## Routing Hints
 
