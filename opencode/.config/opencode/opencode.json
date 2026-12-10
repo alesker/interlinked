@@ -3,6 +3,14 @@
   "instructions": ["~/.agents/AGENTS.md"],
   "default_agent": "rubber-duck",
   "model": "openai/gpt-6-luna",
+  "plugins": [
+    {
+      "package": "./plugins/agent-cycle",
+      "options": {
+        "order": ["plan", "build", "review"]
+      }
+    }
+  ],
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git diff*", "effect": "allow" },
