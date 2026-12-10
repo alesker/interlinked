@@ -9,6 +9,17 @@
       "options": {
         "order": ["plan", "build", "review"]
       }
+    },
+    {
+      "package": "./cli-plugins/agent-icons",
+      "options": {
+        "icons": {
+          "rubber-duck": "󰇥",
+          "plan": "󱍓",
+          "build": "󱌣",
+          "review": "󰱽"
+        }
+      }
     }
   ],
   "permissions": [
