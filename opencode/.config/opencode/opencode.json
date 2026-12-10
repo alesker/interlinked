@@ -53,6 +53,13 @@
         "type": "remote",
         "url": "https://mcp.linear.app/mcp",
         "disabled": false
+      },
+      "things": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/things",
+          "mcp"
+        ]
       }
     }
   }
