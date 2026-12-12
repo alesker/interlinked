@@ -10,19 +10,25 @@ Use the `obsidian` CLI for working with Obsidian. Consult `obsidian help` or
 
 ## Targeting
 
-- Identify the vault from the request, attached references, or context. Use
-  `obsidian vaults verbose` when discovery is needed; ask only if still ambiguous.
-- Pass `vault="<name>"` explicitly **before the command**, for example
-  `obsidian vault="Holocron" read path="Home.md"`. Prefer `path="<vault-relative-path>"` for
-  notes: `file=` resolves names like wikilinks, while `path=` is exact.
+- For a pasted absolute note path, run `obsidian vaults verbose`. Choose the
+  deepest listed vault root that contains the note, matching whole path
+  components. Use the vault name from that entry. Remove the root and the
+  following `/` from the absolute path to get the exact vault-relative path,
+  keeping case, spaces, and the `.md` suffix.
+- Without an absolute path, identify the vault from the request or context and
+  use `obsidian vaults verbose` when discovery is needed.
+- Ask for clarification if you cannot identify the vault.
+- Pass `vault="<name>"` explicitly **before the command**. Use
+  `path="<vault-relative-path>"` to target the exact note; `file=` resolves
+  names like wikilinks.
 - Do not rely on the active note unless the user specifically requests it.
-- Note reference aliases normalize the vault name and vault-relative path to
-  kebab-case, without the `.md` suffix, for example
-  `holocron-atlas-personal-my-note`. Aliases are not reversible: use the
-  original attachment path and `obsidian vaults verbose` to resolve the exact
-  vault name and vault-relative note path. Do not guess paths from aliases.
-  Normal OpenCode attachments provide filesystem content; use the CLI for
-  subsequent Obsidian operations.
+
+For example, if `Holocron` has the root `/vaults/Holocron`, the pasted path
+`/vaults/Holocron/Atlas/Personal/My Note.md` resolves to:
+
+```sh
+obsidian vault="Holocron" read path="Atlas/Personal/My Note.md"
+```
 
 ## Reading
 

@@ -87,7 +87,6 @@ gh skill bundle --file skills.json --dir "$HOME/.agents/skills"
 
 - shell-env <sup>[Local]</sup>
 - spell-library <sup>[Local]</sup>
-- obsidian-library <sup>[Local]</sup>
 
 ## Within cells interlinked
 
