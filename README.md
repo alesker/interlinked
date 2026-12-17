@@ -46,6 +46,7 @@ stow agents opencode
 - technical-implementation
 - change-inspection
 - github-ops
+- initial-release
 - obsidian
 - `go-code`
 - `go-specs-code`
