@@ -44,13 +44,21 @@
     "session.undo": "ctrl+shift+u",
     "session.redo": "ctrl+shift+r"
   },
-  "diffs": { "wrap": "word" },
+  "diffs": {
+    "wrap": "word",
+    "single": false,
+    "tree": true
+  },
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
     "thinking": "show",
     "markdown": "rendered",
-    "permissions": "autoaccept"
+    "permissions": "autoaccept",
+    "grouping": "auto",
+    "verbosity": "low",
+    "image_preview": true,
+    "tps": true
   },
   "attention": {
     "notifications": true,
@@ -62,6 +70,16 @@
     "mode": "system"
   },
   "tabs": {
-    "mode": "off"
+    "mode": "off",
+    "scope": "cwd",
+    "layout": "horizontal"
+  },
+  "prompt": {
+    "image_preview": true,
+    "paste": "full"
+  },
+  "terminal": {
+    "title": true,
+    "copy": "select"
   }
 }

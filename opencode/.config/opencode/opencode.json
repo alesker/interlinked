@@ -3,6 +3,79 @@
   "instructions": ["~/.agents/AGENTS.md"],
   "default_agent": "rubber-duck",
   "model": "openai/gpt-6-luna",
+  "agents": {
+    "rubber-duck": {
+      "mode": "primary",
+      "model": "openai/gpt-6-luna-fast",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "ask" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "plan_enter", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "plan": {
+      "model": "openai/gpt-6.3-astra-fast#max",
+      "permissions": [
+        { "action": "webfetch", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "build": {
+      "model": "openai/gpt-6.2-sol-fast#max",
+      "permissions": [
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "review": {
+      "mode": "all",
+      "model": "openai/gpt-6.3-astra-fast#max",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "pair-programmer": {
+      "mode": "primary",
+      "hidden": true,
+      "model": "openai/gpt-6.2-sol-fast#low",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "prompt-editor": {
+      "mode": "subagent",
+      "model": "openai/gpt-6-luna#medium",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "spell-scribe": {
+      "mode": "subagent",
+      "model": "openai/gpt-6-luna#low",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "~/.opencode/plan/*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "date -u *", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "~/.opencode/plan/*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "tech-skill-smith": {
+      "mode": "subagent",
+      "model": "openai/gpt-6-luna#medium",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
   "plugins": [
     {
       "package": "./plugins/agent-cycle",

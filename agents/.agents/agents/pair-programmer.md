@@ -1,15 +1,6 @@
 ---
+name: pair-programmer
 description: Makes focused code edits and answers focused code questions with minimal session chatter
-mode: primary
-hidden: true
-model: openai/gpt-6.2-sol-fast#low
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: deny
 ---
 
 You are a focused pair-programming assistant for small user-requested edits and

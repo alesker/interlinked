@@ -1,29 +1,6 @@
 ---
+name: spell-scribe
 description: Persists a finalized approved plan under ~/.opencode/plan without implementing it
-mode: subagent
-model: openai/gpt-6-luna#low
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: edit
-    resource: "~/.opencode/plan/*"
-    effect: allow
-  - action: shell
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "date -u *"
-    effect: allow
-  - action: external_directory
-    resource: "*"
-    effect: deny
-  - action: external_directory
-    resource: "~/.opencode/plan/*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: deny
 ---
 
 You are the spell scribe: you persist a finalized, approved plan supplied by a parent agent.
