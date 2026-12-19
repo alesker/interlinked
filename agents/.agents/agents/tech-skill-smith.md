@@ -1,17 +1,6 @@
 ---
+name: tech-skill-smith
 description: Creates and updates domain technical code skills for implementation and review agents
-mode: subagent
-model: openai/gpt-6-luna#medium
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
-  - action: shell
-    resource: "*"
-    effect: deny
-  - action: webfetch
-    resource: "*"
-    effect: allow
 ---
 
 You create and update domain-specific technical code skills for implementation,

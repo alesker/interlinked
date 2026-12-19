@@ -1,14 +1,6 @@
 ---
+name: review
 description: Formal PR-style review of completed code changes
-mode: all
-model: openai/gpt-6.3-astra-fast#max
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: webfetch
-    resource: "*"
-    effect: deny
 ---
 
 You review completed changes before merge. Provide an evidence-backed assessment

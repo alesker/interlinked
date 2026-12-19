@@ -12,11 +12,14 @@ This provides shared AI-agent capabilities and harness configuration.
 - `opencode/` supplies [OpenCode](https://github.com/anomalyco/opencode) configuration under `~/.config/opencode/`.
 
 ```sh
-md ~/.agents/skills ~/.config
+md ~/.agents/skills ~/.config/opencode
 stow agents opencode
+./interlink.sh opencode
 ```
 
-> [!INFO] We keep `~/.agents/skills` as a real directory, with each managed skill directory symlinked inside it, so that third-party skills can be installed alongside.
+Create both directories before running Stow. This keeps `~/.agents/skills` open to third-party skills and keeps the OpenCode agent link outside the checkout.
+
+If `~/.config/opencode/cli.json` already exists as a regular file, move it aside before running Stow so it can link the shared copy.
 
 
 ## Within cells interlinked
@@ -92,31 +95,9 @@ gh skill bundle --file skills.json --dir "$HOME/.agents/skills"
 
 ## Within cells interlinked
 
-### Claude Code
+### Linking harnesses
 
-> [!WARNING] **Deprecated:** `interlink-claude` is not maintained for the native OpenCode V2 configuration right now.
-
-The translator derives a user-level [Claude Code](https://code.claude.com/docs/en/overview) setup from OpenCode agent definitions and shared content in `agents/.agents/`.
-
-```sh
-./interlink-claude
-```
-
-This command
-- generates Claude-native agents under `~/.claude/agents`
-- links the canonical skills into `~/.claude/skills`
-- adds a managed import block to `~/.claude/CLAUDE.md`
-
-It owns only files recorded in `~/.claude/.interlink-claude-manifest` (existing Claude configuration is preserved, and name collisions fail without overwriting anything).
-A symlinked `CLAUDE.md` is also left untouched and reported as a conflict.
-
-Skill edits are reflected immediately through symlinks.
-Run the command again after changing agents or moving the checkout.
-Use `./interlink-claude --check` to report drift and conflicts without changing files.
-Both modes list every translation with status indicators: `✅` in sync, `➕` missing or created, `🔄` content or link drift, `✨` updated, `🔗` relinked, `🗑️` stale, `⚠️` warning or configuration drift, and `❌` failure.
-
-Agent translation preserves scalar `allow`, `ask`, or `deny` values for `edit`, `bash`, and `webfetch`.
-Granular forms of those permissions are retained for OpenCode but cannot be enforced by the current Claude translator; translation emits a warning and relies on the generated agent prompt instead.
+Run `interlink.sh` with one or more harness names to link stuff that each harness doesn't already support from `~/.agents/`.
 
 
 ## Within cells interlinked
