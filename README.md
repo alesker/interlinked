@@ -31,6 +31,7 @@ If `~/.config/opencode/cli.json` already exists as a regular file, move it aside
 - Plan <sup>[Built-in]</sup>
 - Build <sup>[Built-in]</sup>
 - Review 
+- `Outcome-Verifier` :ghost:
 - `Pair-Programmer` :ghost:
 
 #### Sub-agents

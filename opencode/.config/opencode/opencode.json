@@ -35,6 +35,17 @@
         { "action": "webfetch", "resource": "*", "effect": "deny" }
       ]
     },
+    "outcome-verifier": {
+      "mode": "all",
+      "hidden": true,
+      "model": "openai/gpt-6.3-astra#max",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "subagent", "resource": "review", "effect": "allow" }
+      ]
+    },
     "pair-programmer": {
       "mode": "primary",
       "hidden": true,
