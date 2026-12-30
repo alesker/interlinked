@@ -6,21 +6,16 @@
 
 This provides shared AI-agent capabilities and harness configuration.
 
-[GNU Stow](https://www.gnu.org/software/stow/) installs the configuration modules:
-
-- `agents/` supplies shared, harness-independent capabilities under `~/.agents/`
-- `opencode/` supplies [OpenCode](https://github.com/anomalyco/opencode) configuration under `~/.config/opencode/`.
+`baseline` [GNU Stow](https://www.gnu.org/software/stow/) module links shared [agents](agents/), [skills](skills/), and [templates](templates/) under `~/.agents/`
+and installs [OpenCode](https://github.com/anomalyco/opencode) configuration under `~/.config/opencode/`.
 
 ```sh
-md ~/.agents/skills ~/.config/opencode
-stow agents opencode
-./interlink.sh opencode
+mkdir -p ~/.agents/skills ~/.config/opencode
+stow baseline
 ```
 
-Create both directories before running Stow. This keeps `~/.agents/skills` open to third-party skills and keeps the OpenCode agent link outside the checkout.
-
-If `~/.config/opencode/cli.json` already exists as a regular file, move it aside before running Stow so it can link the shared copy.
-
+Create both directories before running Stow.
+This keeps third-party skills and local OpenCode files outside the checkout.
 
 ## Within cells interlinked
 
@@ -44,6 +39,17 @@ If `~/.config/opencode/cli.json` already exists as a regular file, move it aside
 ## Within cells interlinked
 
 ### Skills
+
+The [`skills/`](skills/) directory contains the skills installed by the `baseline` Stow module.
+To install skills without Stow, use GitHub CLI:
+
+```sh
+gh skill install alesker/interlinked --all
+```
+or
+```sh
+gh skill install alesker/interlinked <skill-name>
+```
 
 - technical-research
 - bug-triage
@@ -96,9 +102,16 @@ gh skill bundle --file skills.json --dir "$HOME/.agents/skills"
 
 ## Within cells interlinked
 
-### Linking harnesses
+### Linking Claude Code
 
-Run `interlink.sh` with one or more harness names to link stuff that each harness doesn't already support from `~/.agents/`.
+After installing `baseline`, link the shared instructions, agents, and skills
+into Claude Code:
+
+```sh
+./interlink.sh claude
+```
+
+Use `./interlink.sh --check claude` to check the links.
 
 
 ## Within cells interlinked

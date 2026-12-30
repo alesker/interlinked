@@ -6,7 +6,7 @@ fail() {
   exit "${2:-1}"
 }
 
-usage="Usage: $0 [--check] <claude|opencode> ..."
+usage="Usage: $0 [--check] claude"
 shared=${HOME:?}/.agents
 check_only=false
 if [[ $1 == --check ]]; then
@@ -48,16 +48,9 @@ link_claude() {
   ensure_link "$shared/skills" "$dir/skills"
 }
 
-link_opencode() {
-  ensure_dir "$HOME/.config"
-  ensure_dir "$HOME/.config/opencode"
-  ensure_link "$shared/agents" "$HOME/.config/opencode/agents"
-}
-
 for harness in "$@"; do
   case $harness in
   claude) link_claude ;;
-  opencode) link_opencode ;;
   -h | --help)
     echo "$usage"
     exit 0

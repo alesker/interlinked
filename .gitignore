@@ -2,5 +2,5 @@
 .DS_Store
 
 # Local OpenCode service credentials
-/opencode/service.json
-/opencode/.config/opencode/service.json
+/baseline/service.json
+/baseline/.config/opencode/service.json
