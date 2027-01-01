@@ -55,15 +55,6 @@
         { "action": "webfetch", "resource": "*", "effect": "deny" }
       ]
     },
-    "prompt-editor": {
-      "mode": "subagent",
-      "model": "openai/gpt-6-luna#medium",
-      "permissions": [
-        { "action": "edit", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "*", "effect": "deny" },
-        { "action": "webfetch", "resource": "*", "effect": "deny" }
-      ]
-    },
     "spell-scribe": {
       "mode": "subagent",
       "model": "openai/gpt-6-luna#low",

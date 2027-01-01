@@ -32,7 +32,6 @@ This keeps third-party skills and local OpenCode files outside the checkout.
 #### Sub-agents
 - general <sup>[Built-in]</sup>
 - explore <sup>[Built-in]</sup>
-- prompt-editor
 - spell-scribe :ghost:
 - tech-skill-smith
 
@@ -80,12 +79,6 @@ Use it:
 ```sh
 gh skill bundle --file skills.json --dir "$HOME/.agents/skills"
 ```
-
-## Within cells interlinked
-
-### Commands
-
-- onboard-agents
 
 ## Within cells interlinked
 
