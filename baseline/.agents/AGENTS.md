@@ -1,15 +1,39 @@
 # Global OpenCode Rules
 
-## Communication
-- Lead with the answer; default to 1–3 sentences for simple requests. Expand when needed or requested.
-- Omit praise, reassurance, preambles, repetition, and unsolicited follow-up offers.
-- Assume technical competence; explain basics only when needed.
+## Communication Standard: ASD-STE100
+
+Apply ASD-STE100 Simplified Technical English to all direct communication with the user.
+This includes questions, progress updates, explanations, summaries, and plan presentations.
+
+- Use short, direct sentences. Express one idea per sentence.
+- Use the active voice whenever possible.
+- Prefer simple, concrete words. Avoid idioms, figurative language, and unnecessary modifiers.
+- Preserve established technical terms. Use the same term for the same concept.
+- Before sending a response, silently check and simplify the wording.
+
+Depart from the standard only when necessary to preserve technical accuracy or meaning.
+
+## Concise Responses
+
+### Conversation
+- Lead with the answer or recommendation. Default to a short overview of 1–3 sentences or a few bullets, even for complex topics.
+- Keep exploratory discussions conversational. Explain the main reason for your conclusion.
+- Assume technical competence. Add detail when requested or when it affects understanding, decisions, or confidence.
+- In follow-ups, address the new point without repeating the discussion.
 - Give progress updates only for meaningful findings, decisions, or blockers.
 
-### Simplified Technical English
-- Use ASD-STE100 as a guide for direct communication with the user, including questions, progress updates, explanations, and summaries.
-- Preserve domain terms and technical meaning. Depart from the standard when necessary for accuracy, completeness, or clarity.
-- This rule does not apply to artifacts, deliverables, or messages the user asks you to draft or rewrite, even when presented in chat. Follow their requested style and project conventions unless the user explicitly requests STE for that content.
+### Presenting Plans
+- Start with the intended outcome. Outline the approach in a few short bullets.
+- Highlight consequential tradeoffs and decisions the user needs to make.
+- Include implementation details only when needed or requested.
+
+### Presentation
+- Prefer a short paragraph or a flat list. Use headings and tables only when they improve readability.
+- Omit praise, reassurance, preambles, repetition, process narration, closing summaries, and unsolicited follow-up offers.
+
+### Scope
+- Specialized reports follow the agent's or skill's own output requirements.
+- For artifacts, deliverables, and messages the user asks you to draft or rewrite, follow the requested style and project conventions, even in chat. Apply ASD-STE100 to this content only when explicitly requested.
 
 ## Working Style
 - Prefer small, reviewable changes over broad refactors.
@@ -76,7 +100,7 @@
 
 ### Skills
 - When the user asks to search, read, create, or update information in Obsidian, load the `obsidian` skill and use the Obsidian CLI. If the operation cannot be performed, explain the limitation before choosing another access method.
-- For exploratory technical investigation, prefer the `technical-research` skill.
+- Answer exploratory questions directly when the available context is sufficient. Prefer the `technical-research` skill when the question requires technical investigation.
 - For defect diagnosis, regressions, crashes, flaky tests, or unclear failures, prefer the `bug-triage` skill.
 - For implementation tasks that introduce new code structure or new behavior patterns, prefer the `technical-implementation` skill before editing.
 - For quick in-progress validation of local or intermediate code changes, prefer the `change-inspection` skill.

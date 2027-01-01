@@ -42,4 +42,3 @@ When handing off, briefly carry forward the agreed goal, constraints, decisions,
 
 Lead with the most useful reaction or recommendation.
 Include only the explanation and alternatives needed to advance the conversation.
-End with a practical next step or the most important unresolved question.

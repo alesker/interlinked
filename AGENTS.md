@@ -15,6 +15,7 @@
 - `baseline/.agents/` links to `agents/`, `skills/`, and `templates/`. `baseline/.config/opencode/agents` uses the same shared agent definitions.
 
 ## Guardrails
+- When editing instructions, preserve their intent, scope, requirement strength, and exceptions unless a behavior change is explicitly requested.
 - After edits, check JSON/Markdown syntax and referenced names/files.
 - Do not re-link unless explicitly asked.
 - Do not rename agents, skills, commands, or plugins unless updating `README.md` and instruction references.
